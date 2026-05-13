@@ -1,0 +1,292 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JJMK'S PASTRIES · pastry shop</title>
+  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/npm/emoji-datasource-facebook/img/facebook/64/1f370.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="https://wa.me/1234567890?text=Hello%20Sweet%20Cravings!%20I'd%20like%20to%20know%20more%20about%20your%20pastries." target="_blank" class="wa-float">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<nav>
+  <div class="logo">
+    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=50&h=50&fit=crop" alt="Sweet Cravings logo" class="logo-img">
+    JJMK'S<span>Pastries</span>
+  </div>
+  <div class="nav-links">
+    <a href="#" data-section="home">Home</a>
+    <a href="#" data-section="about">About</a>
+    <a href="#" data-section="menu">Menu</a>
+    <a href="#" data-section="custom">Custom Order</a>
+    <a href="#" data-section="contact">Contact</a>
+    <a href="#" data-section="group 3">Group 3</a>
+    <a href="#" data-section="cart" class="cart-icon" id="cartNavBtn">
+      <i class="fas fa-shopping-bag"></i> <span id="cartCount">0</span>
+    </a>
+  </div>
+</nav>
+
+<main>
+  <section id="home" class="active-section">
+    <div class="hero">
+      <h1 style="font-size: 3.5rem; line-height: 1.1;">Sweet moments,<br>baked with love.</h1>
+      <p style="font-size: 1.2rem; max-width: 550px; margin: 1.5rem 0 2rem;">Freshly baked pastries,custom cakes,delightful treats made with the finest ingredients.Perfect for every celebration or simple everyday cravings.</p>
+      <a href="#" data-section="menu" class="btn" id="heroMenuBtn">Explore our menu →</a>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+      <div style="background: var(--blush); border-radius: 32px; padding: 2rem;">
+        <h3>Freshly Baked Every Day</h3>
+        <p>Our patries are baked fresh every morning using quality ingredients to ensure the best flavor and texture in every bite .</p>
+      </div>
+      <div style="background: rgba(212,165,116,0.15); border-radius: 32px; padding: 2rem;">
+        <h3>Custom Orders</h3>
+        <p>Choose your design,flavor and size we'll make your dream cake come true.</p>
+      </div>
+    </div>
+
+    <!-- ⭐ Ratings & Reviews -->
+<div class="reviews-section">
+
+<h2 class="reviews-title">⭐ Customer Reviews</h2>
+
+<div id="reviewsContainer" class="reviews-grid"></div>
+
+<h3 style="margin-top:2rem;">Leave a Review</h3>
+
+<form id="reviewForm">
+
+<div class="form-group">
+<label>Your Name</label>
+<input type="text" id="reviewName" required>
+</div>
+
+<div class="form-group">
+<label>Rating</label>
+<select id="reviewRating">
+<option value="5">★★★★★</option>
+<option value="4">★★★★☆</option>
+<option value="3">★★★☆☆</option>
+<option value="2">★★☆☆☆</option>
+<option value="1">★☆☆☆☆</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Your Review</label>
+<textarea id="reviewText" rows="3" required></textarea>
+</div>
+
+<button class="btn btn-small">Submit Review</button>
+
+</form>
+
+</div>
+  </section>
+
+  <section id="about">
+    <h2 style="font-size: 2.8rem;">Our story</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 3rem; margin-top: 2rem;">
+      <div style="flex: 1; min-width: 280px;">
+        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&auto=format" alt="bakery" style="width:100%; border-radius: 40px; box-shadow: 0 20px 30px -8px rgba(0,0,0,0.15);">
+      </div>
+      <div style="flex: 1;">
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;">JJMK’s Pastries started from a simple love for baking and a dream to share sweetness with others. What began as small homemade treats quickly grew into a passion for creating high-quality pastries using the finest ingredients.Every product we make is crafted with care, dedication, and attention to detail. From classic favorites to custom creations, we aim to bring joy and satisfaction in every bite.</p>
+        <p>At JJMK’s Pastries, we believe that good food creates special moments  and we’re here to make those moments even sweeter.</p>
+        <div style="margin-top: 2rem; background: var(--blush); padding: 2rem; border-radius: 32px;">
+          <h3>🌸 mission</h3>
+          <p>To make your everyday celebrations sweeter, one pastry at a time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2>Our pastries</h2>
+    <div class="product-grid" id="productList"></div>
+  </section>
+
+  <section id="custom">
+    <h2>Custom cake order</h2>
+    <p style="margin-bottom: 2rem;">Tell us your dream cake – we'll confirm via WhatsApp within 24h.</p>
+    <form id="customCakeForm">
+      <div class="row2">
+        <div class="form-group"><label>Your name</label><input type="text" id="customName" required></div>
+        <div class="form-group"><label>Phone (WhatsApp)</label><input type="tel" id="customPhone" required></div>
+      </div>
+      <div class="row2">
+        <div class="form-group"><label>Cake type</label><input type="text" id="cakeType" placeholder="e.g. birthday, wedding" required></div>
+        <div class="form-group"><label>Flavor</label><input type="text" id="flavor" placeholder="vanilla, chocolate, etc" required></div>
+      </div>
+      <div class="row2">
+        <div class="form-group"><label>Size (servings)</label><input type="text" id="size" placeholder="e.g. 20 people" required></div>
+        <div class="form-group"><label>Budget (₱)</label><input type="text" id="budget" required></div>
+      </div>
+      <div class="form-group"><label>Design / description</label><textarea id="designDesc" rows="3" placeholder="colors, theme, writing..." required></textarea></div>
+      <div class="row2">
+        <div class="form-group"><label>Delivery date</label><input type="date" id="customDeliveryDate" required></div>
+        <div class="form-group"><label>Preferred time</label><input type="time" id="customDeliveryTime"></div>
+      </div>
+      <button type="submit" class="btn"> Send via WhatsApp</button>
+    </form>
+    <div id="customResult" style="margin-top:1.5rem;"></div>
+  </section>
+
+  <section id="contact">
+    <h2>Say hello</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;">
+      <div>
+        <form id="contactForm">
+          <div class="form-group"><label>Name</label><input type="text" id="contactName" required></div>
+          <div class="form-group"><label>Email</label><input type="email" id="contactEmail" required></div>
+          <div class="form-group"><label>Message</label><textarea id="contactMsg" rows="4" required></textarea></div>
+          <button type="submit" class="btn">💬 Send message</button>
+        </form>
+        <div id="contactResult" style="margin-top:1rem;"></div>
+      </div>
+      <div>
+        <div style="background: var(--blush); border-radius: 32px; padding: 2rem;">
+          <h3>📍 visit us</h3>
+          <p>Daro Dumaguete City<br>Open 8am – 7pm daily</p>
+          <hr>
+          <h3>📞 call / whatsapp</h3>
+          <p>+1 (234) 567-890</p>
+          <a href="https://wa.me/1234567890" target="_blank" class="btn btn-small btn-outline" style="margin-top: 1rem;">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="group 3">
+  <h2 style="text-align:center;">Meet the Members</h2>
+
+  <div style="display:flex; justify-content:center; gap:30px; flex-wrap:wrap; margin-top:2rem;">
+
+    <div style="background:white; padding:20px; border-radius:20px; text-align:center;">
+      <img src="omnus.jpg" style="width:150px; height:150px; border-radius:50%;">
+      <h3>OMNOS JAMES</h3>
+      
+    </div>
+
+    <div style="background:white; padding:20px; border-radius:20px; text-align:center;">
+      <img src="lora.jpg" style="width:150px; height:150px; border-radius:50%;">
+      <h3>LORA JAH-MEL</h3>
+      
+    </div>
+
+     <div style="background:white; padding:20px; border-radius:20px; text-align:center;">
+      <img src="mendez.jpg" style="width:150px; height:150px; border-radius:50%;">
+      <h3>MENDEZ MARY ANN</h3>
+      
+    </div>
+
+     <div style="background:white; padding:20px; border-radius:20px; text-align:center;">
+      <img src="kelly.jpg" style="width:150px; height:150px; border-radius:50%;">
+      <h3>IBARRA KELLY MEE</h3>
+      
+    </div>
+
+  </div>
+</section>
+
+  <section id="cart">
+    <h2>Your cart</h2>
+    <div id="cartItemsContainer"></div>
+    <div style="text-align: right; font-size: 1.5rem; font-weight: 700; margin: 1.5rem 0;">Total: ₱<span id="cartTotal">0</span></div>
+    <button class="btn" id="checkoutBtn" style="width: 100%;">Proceed to checkout →</button>
+  </section>
+
+  <section id="checkout">
+    <h2>Checkout</h2>
+    <p class="stock-badge" style="margin-bottom: 1rem;">no login required • delivery details</p>
+    <form id="checkoutForm">
+      <div class="row2">
+        <div class="form-group"><label>Full name</label><input type="text" id="checkoutName" required></div>
+        <div class="form-group"><label>Email</label><input type="email" id="checkoutEmail" required></div>
+      </div>
+      <div class="form-group"><label>Phone (for WhatsApp)</label><input type="tel" id="checkoutPhone" required></div>
+      <div class="form-group"><label>Delivery address</label><input type="text" id="checkoutAddress" required></div>
+      <div class="row2">
+        <div class="form-group"><label>Delivery date</label><input type="date" id="deliveryDate" required></div>
+        <div class="form-group"><label>Delivery time</label><input type="time" id="deliveryTime" required></div>
+      </div>
+      <div class="form-group"><label>Special instructions (optional)</label><textarea id="checkoutNotes" rows="2"></textarea></div>
+      <button type="submit" class="btn" style="width: 100%;"> Confirm order via WhatsApp</button>
+    </form>
+    <div id="checkoutResult" style="margin-top: 2rem;"></div>
+  </section>
+</main>
+
+<div style="text-align: center; padding: 1rem; font-size:0.8rem; color: #a5876b;">JJMK'S PASTRIES</div>
+
+<script src="script.js"></script>
+</body>
+
+<footer class="footer">
+
+  <!-- LOGO -->
+  <div class="footer-logo">
+    <a href="#" data-section="home">
+      <img src="https://cdn.jsdelivr.net/npm/emoji-datasource-facebook/img/facebook/64/1f370.png" alt="logo">
+      <h3>Sweet Cravings</h3>
+    </a>
+    <p>Fresh pastries baked with love every day 💕</p>
+  </div>
+
+  <!-- QUICK LINKS -->
+  <div class="footer-links">
+    <h4>Quick Links</h4>
+    <a href="#" data-section="home">Home</a>
+    <a href="#" data-section="about">About</a>
+    <a href="#" data-section="menu">Menu</a>
+    <a href="#" data-section="custom">Custom Cake</a>
+    <a href="#" data-section="contact">Contact</a>
+  </div>
+
+  <!-- SOCIAL MEDIA -->
+  <div class="footer-social">
+    <h4>Follow Us</h4>
+     <!-- Facebook -->
+  <a href="https://www.facebook.com/share/18DC3CV53N/" target="_blank">
+    <i class="fab fa-facebook"></i> Facebook
+  </a>
+
+  <!-- Instagram -->
+  <a href="https://instagram.com/" target="_blank">
+    <i class="fab fa-instagram"></i> Instagram
+  </a>
+
+  <!-- TikTok -->
+  <a href="https://tiktok.com/" target="_blank">
+    <i class="fab fa-tiktok"></i> TikTok
+  </a>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/1234567890" target="_blank">
+    <i class="fab fa-whatsapp"></i> WhatsApp
+  </a>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="footer-contact">
+    <h4>Contact</h4>
+    <p>📍 Dumaguete, Philippines</p>
+    <p> +63 912 345 6789</p>
+    <p> JJMK'Spastries@email.com</p>
+  </div>
+
+</footer>
+
+<div class="footer-bottom">
+  © 2026 JJMK'S PASTRIES | 
+</div>
+
+
+</html>
